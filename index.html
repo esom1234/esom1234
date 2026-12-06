@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10090d">
-  <meta name="description" content="Pavyon Eso — gecenin ritmi, canlı sahne şovları, VIP localar ve eşsiz gece atmosferi.">
-  <title>Pavyon Eso | Gecenin Ritmi &amp; Sahne Deneyimi</title>
+  <meta name="description" content="Pavyon Eso — gecenin ritmi, özel sahne şovları, VIP localar ve eşsiz gece atmosferi.">
+  <title>Pavyon Eso | Gecenin Ritmi &amp; Özel Show</title>
   <style>
     :root {
       --bg: #10090d;
@@ -235,119 +235,109 @@
     }
     .feature span { color: var(--muted); font-size: 13.5px; line-height: 1.75; }
 
-    /* Ana Sahne Vitrini */
-    .stage-showcase {
+    /* Özel Show 3'lü Video Vitrini */
+    .show-grid {
       display: grid;
-      grid-template-columns: 1.25fr .75fr;
-      gap: 28px;
-      align-items: stretch;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .show-card {
       border: 1px solid var(--line);
       background: var(--panel);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .25s ease, transform .25s ease;
     }
-    .stage-media {
+    .show-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-4px);
+    }
+    .show-video-box {
       position: relative;
-      aspect-ratio: 4 / 3;
-      min-height: 360px;
-      background: #140b10;
+      aspect-ratio: 9 / 15;
+      background: #0b0609;
       overflow: hidden;
     }
-    .stage-media img {
+    .show-video-box video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .6s ease;
     }
-    .stage-showcase:hover .stage-media img { transform: scale(1.03); }
-    .neon-badge {
+    .show-badge {
       position: absolute;
-      top: 18px;
-      left: 18px;
-      z-index: 2;
-      padding: 7px 13px;
+      top: 14px;
+      left: 14px;
+      padding: 6px 11px;
       background: rgba(16, 9, 13, .82);
-      border: 1px solid rgba(230, 57, 115, .6);
-      color: #ff8fb3;
+      border: 1px solid rgba(215, 173, 105, .5);
+      color: var(--gold-light);
       font-size: 10px;
       letter-spacing: .2em;
       text-transform: uppercase;
     }
-    .stage-info {
-      padding: 38px 34px;
+    .show-footer {
+      padding: 18px 20px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
     }
-    .stage-info h3 {
-      font: 400 30px/1.2 Georgia, serif;
-      color: var(--gold-light);
-      margin: 10px 0 16px;
-    }
-    .stage-info p {
-      color: var(--muted);
-      font-size: 14.5px;
-      line-height: 1.8;
-      margin: 0 0 22px;
-    }
-    .stage-list {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 28px;
-      display: grid;
-      gap: 11px;
-    }
-    .stage-list li {
-      font-size: 13.5px;
-      color: var(--text);
-      padding-left: 18px;
-      position: relative;
-    }
-    .stage-list li::before {
-      content: "✦";
-      position: absolute;
-      left: 0;
+    .show-footer small {
+      display: block;
       color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .show-footer strong {
+      font: 400 17px Georgia, serif;
+      color: var(--text);
+    }
+    .sound-btn {
+      padding: 8px 12px;
+      background: rgba(16, 9, 13, .9);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
       font-size: 11px;
+      letter-spacing: .1em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .2s ease;
+    }
+    .sound-btn:hover {
+      background: var(--gold);
+      color: #1a1010;
     }
 
-    /* Galeri & Şov Videosu */
-    .media-grid {
+    /* Galeri Grid */
+    .gallery-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
-      grid-template-rows: 270px 270px;
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
-    .media-card {
+    .gallery-card {
       position: relative;
       border: 1px solid var(--line);
       background: #140b10;
       overflow: hidden;
       cursor: pointer;
+      aspect-ratio: 4 / 3;
     }
-    .media-card.video-featured {
-      grid-row: span 2;
-      cursor: default;
-    }
-    .media-card.wide-card {
-      grid-column: span 2;
-    }
-    .media-card img,
-    .media-card video {
+    .gallery-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform .5s ease;
     }
-    .media-card:hover img { transform: scale(1.05); }
+    .gallery-card:hover img { transform: scale(1.05); }
     .media-overlay {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 20px;
+      padding: 18px 20px;
       background: linear-gradient(180deg, transparent, rgba(10, 5, 8, .92));
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
     }
     .media-overlay small {
       display: block;
@@ -358,18 +348,8 @@
       margin-bottom: 4px;
     }
     .media-overlay strong {
-      font: 400 18px Georgia, serif;
+      font: 400 17px Georgia, serif;
       color: var(--text);
-    }
-    .sound-btn {
-      padding: 8px 12px;
-      background: rgba(16, 9, 13, .85);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      font-size: 11px;
-      letter-spacing: .1em;
-      cursor: pointer;
-      white-space: nowrap;
     }
 
     /* Gece Programı */
@@ -577,21 +557,14 @@
       .hero { grid-template-columns: 1fr; gap: 46px; padding: 54px 0 70px; }
       .photo-wrap { justify-self: center; width: min(88%, 420px); }
       .feature-grid, .schedule-grid { grid-template-columns: repeat(2, 1fr); }
-      .stage-showcase { grid-template-columns: 1fr; }
-      .stage-media { min-height: 320px; }
-      .media-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-      }
-      .media-card.video-featured { grid-row: span 1; height: 420px; }
-      .media-card { height: 260px; }
-      .vip-grid { grid-template-columns: 1fr; }
+      .show-grid, .gallery-grid, .vip-grid { grid-template-columns: 1fr; }
+      .show-video-box { aspect-ratio: 4 / 5; max-height: 460px; }
       .booking-wrap { grid-template-columns: 1fr; padding: 28px 22px; }
     }
     @media (max-width: 640px) {
       .nav-links a:not(.nav-cta) { display: none; }
-      .feature-grid, .schedule-grid, .media-grid, .booking-form { grid-template-columns: 1fr; }
-      .media-card.wide-card, .field.full, .form-note { grid-column: span 1; }
+      .feature-grid, .schedule-grid, .booking-form { grid-template-columns: 1fr; }
+      .field.full, .form-note { grid-column: span 1; }
       .photo-label { left: -12px; }
     }
   </style>
@@ -602,6 +575,419 @@
       <a class="brand" href="#">PAVYON <span>ESO</span></a>
       <div class="nav-links">
         <a href="#hakkimizda">Hakkımızda</a>
-        <a href="#sahne">Canlı Sahne</a>
-        <a href="#galeri">Galeri &amp; Şov</a>
-        <a href="#
+        <a href="#ozel-show">Özel Show</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#program">Gece Akışı</a>
+        <a href="#vip">VIP Loca</a>
+        <a href="#rezervasyon" class="nav-cta">Rezervasyon</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Bölümü -->
+    <div class="container">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Şehrin Neon Işıkları Altında</div>
+          <h1>Gecenin<br><em>ritmi.</em></h1>
+          <p class="intro">
+            Pavyon Eso'ya hoş geldin. Işıkların, canlı müziğin, özel şovların
+            ve seçkin loca deneyiminin buluştuğu kendine özgü gece atmosferi.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#rezervasyon">Masa Ayırt</a>
+            <a class="button" href="#ozel-show">Özel Showları İzle</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>21:00 – 04:00</strong>
+              <span>Kesintisiz Gece</span>
+            </div>
+            <div class="stat">
+              <strong>Özel Show</strong>
+              <span>Sahne &amp; Dans</span>
+            </div>
+            <div class="stat">
+              <strong>VIP Loca</strong>
+              <span>Özel Şişe Servisi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="photo-wrap" id="sahibi">
+          <img src="pavyon-sahibi.webp" alt="Pavyon Eso sahibi olarak tanıtılan kişi">
+          <div class="photo-label">
+            <small>PAVYON ESO</small>
+            <strong>Mekânın Sahibi</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hakkımızda & Konsept -->
+    <section class="block alt-bg" id="hakkimizda">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Pavyon Eso Hakkında</div>
+          <h2>Bir mekândan <em>fazlası.</em></h2>
+          <p class="section-lead">
+            Gecenin temposunu yükselten sahne performansları, özel ışık ambiyansı ve masanıza özel
+            ilgiyle Pavyon Eso her akşam unutulmaz bir atmosfer sunar.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="feature-num">01 / ATMOSFER</div>
+            <b>Neon Ambiyans</b>
+            <span>Sıcak ve renkli ışık oyunları, şık salon dokusu ve karakterli bir gece dünyası.</span>
+          </div>
+          <div class="feature">
+            <div class="feature-num">02 / SAHNE</div>
+            <b>Özel Show</b>
+            <span>Gecenin ritmini zirveye taşıyan özel sahne ve dans performansları.</span>
+          </div>
+          <div class="feature">
+            <div class="feature-num">03 / MÜZİK</div>
+            <b>Canlı Repertuvar</b>
+            <span>Gece boyunca temposu düşmeyen şarkılar, oyun havaları ve sahne enerjisi.</span>
+          </div>
+          <div class="feature">
+            <div class="feature-num">04 / AYRICALIK</div>
+            <b>Özel Servis</b>
+            <span>Volkanlı şişe sunumları, ikramlar ve masanıza özel özenli hizmet.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ortadaki Özel Show Bölümü -->
+    <section class="block" id="ozel-show">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Pavyon Eso Sahne</div>
+          <h2>Özel <em>Show</em></h2>
+          <p class="section-lead">
+            Gecenin en hareketli anlarından özel sahne şovları. Videoların sesini açmak için sağdaki butona basabilirsin.
+          </p>
+        </div>
+
+        <div class="show-grid">
+          <div class="show-card">
+            <div class="show-video-box">
+              <span class="show-badge">● ÖZEL SHOW #1</span>
+              <video class="show-video" src="video_1.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="show-footer">
+              <div>
+                <small>SAHNE PERFORMANSI</small>
+                <strong>Özel Show 01</strong>
+              </div>
+              <button type="button" class="sound-btn">Sesi Aç</button>
+            </div>
+          </div>
+
+          <div class="show-card">
+            <div class="show-video-box">
+              <span class="show-badge">● ÖZEL SHOW #2</span>
+              <video class="show-video" src="video_2.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="show-footer">
+              <div>
+                <small>GECENİN RİTMİ</small>
+                <strong>Özel Show 02</strong>
+              </div>
+              <button type="button" class="sound-btn">Sesi Aç</button>
+            </div>
+          </div>
+
+          <div class="show-card">
+            <div class="show-video-box">
+              <span class="show-badge">● ÖZEL SHOW #3</span>
+              <video class="show-video" src="video_3.mp4" autoplay muted loop playsinline></video>
+            </div>
+            <div class="show-footer">
+              <div>
+                <small>IŞIK &amp; SAHNE</small>
+                <strong>Özel Show 03</strong>
+              </div>
+              <button type="button" class="sound-btn">Sesi Aç</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="block alt-bg" id="galeri">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Geceden Kareler</div>
+          <h2>Masa keyfi &amp; <em>mekân.</em></h2>
+          <p class="section-lead">
+            Özel masa sunumları ve gece atmosferinden kareler. Büyütmek için görsellere tıklayabilirsin.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card" data-full="✨.jpg" data-title="Özel Şişe &amp; Volkan Sunumu">
+            <img src="✨.jpg" alt="Volkanlı özel şişe servisi">
+            <div class="media-overlay">
+              <div>
+                <small>ÖZEL SUNUM</small>
+                <strong>Volkanlı Şişe Servisi</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-full="indir (3).jpg" data-title="Gece Masası &amp; İkramlar">
+            <img src="indir (3).jpg" alt="Neon ışıklar altında masa keyfi">
+            <div class="media-overlay">
+              <div>
+                <small>MASA KEYFİ</small>
+                <strong>Gece İkramları</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-full="indir (4).jpg" data-title="Lounge &amp; Bar Alanı">
+            <img src="indir (4).jpg" alt="Renkli ışıklar altında lounge ve bar alanı">
+            <div class="media-overlay">
+              <div>
+                <small>LOUNGE &amp; BAR</small>
+                <strong>Mekân Atmosferi</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gece Programı -->
+    <section class="block" id="program">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Gece Akışı</div>
+          <h2>Sabaha kadar <em>bitmeyen tempo.</em></h2>
+        </div>
+
+        <div class="schedule-grid">
+          <div class="slot">
+            <span class="slot-time">21:00 – 22:30</span>
+            <h4>Kapı Açılışı &amp; Karşılama</h4>
+            <p>Masalara yerleşme, ikramlar ve geceye sıcak başlangıç.</p>
+          </div>
+          <div class="slot">
+            <span class="slot-time">22:30 – 00:30</span>
+            <h4>Canlı Sahne &amp; Müzik</h4>
+            <p>Sevilen şarkılar, sahne enerjisi ve masalara özel istekler.</p>
+          </div>
+          <div class="slot">
+            <span class="slot-time">00:30 – 02:30</span>
+            <h4>Özel Show &amp; Zirve Saat</h4>
+            <p>Özel sahne şovları, volkanlı sunumlar ve yüksek tempolu eğlence.</p>
+          </div>
+          <div class="slot">
+            <span class="slot-time">02:30 – 04:00</span>
+            <h4>Gece Finali</h4>
+            <p>Gecenin son saatlerinde hareketli kapanış ve after atmosferi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIP & Loca Seçenekleri -->
+    <section class="block alt-bg" id="vip">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Masa &amp; Loca Konseptleri</div>
+          <h2>Gecenizi <em>ayrıcalıklı kılın.</em></h2>
+        </div>
+
+        <div class="vip-grid">
+          <div class="vip-card">
+            <div>
+              <div class="vip-tag">KLASİK DENEYİM</div>
+              <h3>Salon Masası</h3>
+              <p class="vip-desc">Sahne atmosferini yakından hissetmek isteyen misafirler için.</p>
+              <ul class="vip-features">
+                <li>2 – 4 kişilik masa düzeni</li>
+                <li>Meze ve ikram tabağı</li>
+                <li>Özenli masa servisi</li>
+              </ul>
+            </div>
+            <a class="button" href="#rezervasyon" data-package="Salon Masası">Bu Masayı Seç</a>
+          </div>
+
+          <div class="vip-card featured">
+            <div>
+              <div class="vip-tag">EN ÇOK TERCİH EDİLEN</div>
+              <h3>VIP Loca</h3>
+              <p class="vip-desc">Özel oturma düzeni ve ayrıcalıklı servisle konforlu gece deneyimi.</p>
+              <ul class="vip-features">
+                <li>4 – 8 kişilik özel loca bölümü</li>
+                <li>Volkanlı şişe açılışı &amp; buz kovası</li>
+                <li>Locaya özel servis desteği</li>
+                <li>Öncelikli şarkı istek hakkı</li>
+              </ul>
+            </div>
+            <a class="button primary" href="#rezervasyon" data-package="VIP Loca">VIP Loca Ayırt</a>
+          </div>
+
+          <div class="vip-card">
+            <div>
+              <div class="vip-tag">SAHNE ÖNÜ</div>
+              <h3>Eso Özel Protokol</h3>
+              <p class="vip-desc">Şovların ve eğlencenin tam merkezinde yer almak isteyenlere özel.</p>
+              <ul class="vip-features">
+                <li>Sahne önü avantajlı konum</li>
+                <li>Özel ikram ve sunum seçenekleri</li>
+                <li>Kutlama ve özel gün organizasyonu</li>
+              </ul>
+            </div>
+            <a class="button" href="#rezervasyon" data-package="Eso Özel Protokol">Protokol Ayırt</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rezervasyon -->
+    <section class="block" id="rezervasyon">
+      <div class="container">
+        <div class="booking-wrap">
+          <div class="booking-details">
+            <div class="eyebrow">Rezervasyon &amp; İletişim</div>
+            <h3>Yerinizi şimdiden ayırtın.</h3>
+            <p>
+              Masa veya VIP loca talebinizi form üzerinden bırakabilirsiniz. Ekibimiz en kısa sürede
+              sizinle iletişime geçecektir.
+            </p>
+            <div class="info-items">
+              <div class="info-item">
+                <small>ÇALIŞMA SAATLERİ</small>
+                <span>Her Gün 21:00 – 04:00</span>
+              </div>
+              <div class="info-item">
+                <small>REZERVASYON HATTI</small>
+                <span>0 (555) 000 00 00</span>
+              </div>
+              <div class="info-item">
+                <small>GİRİŞ BİLGİSİ</small>
+                <span>Şık Giyim · 18 Yaş Sınırı</span>
+              </div>
+            </div>
+          </div>
+
+          <form class="booking-form" id="bookingForm">
+            <div class="field">
+              <label for="guestName">Adınız Soyadınız</label>
+              <input id="guestName" type="text" placeholder="Örn: Ahmet Yılmaz" required>
+            </div>
+            <div class="field">
+              <label for="guestPhone">Telefon Numaranız</label>
+              <input id="guestPhone" type="tel" placeholder="05XX XXX XX XX" required>
+            </div>
+            <div class="field">
+              <label for="guestDate">Tarih</label>
+              <input id="guestDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="guestCount">Kişi Sayısı</label>
+              <select id="guestCount">
+                <option value="2 Kişi">2 Kişi</option>
+                <option value="3-4 Kişi" selected>3 - 4 Kişi</option>
+                <option value="5-6 Kişi">5 - 6 Kişi</option>
+                <option value="7+ Kişi">7+ Kişi (Grup)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="packageSelect">Masa / Loca Tercihi</label>
+              <select id="packageSelect">
+                <option value="Salon Masası">Salon Masası</option>
+                <option value="VIP Loca" selected>VIP Loca</option>
+                <option value="Eso Özel Protokol">Eso Özel Protokol</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="guestNote">Özel Notunuz (İsteğe Bağlı)</label>
+              <textarea id="guestNote" rows="2" placeholder="Kutlama, masa notu vb."></textarea>
+            </div>
+            <div class="field full">
+              <button type="submit" class="button primary">Rezervasyon Talebi Gönder</button>
+            </div>
+            <div class="form-note" id="formNote"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Görsel Büyütme (Lightbox) -->
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lightbox-close" id="closeLightbox">KAPAT ✕</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <footer>
+    © <span id="year"></span> PAVYON ESO · GECENİN RİTMİ · TÜM HAKLARI SAKLIDIR
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Her Özel Show videosu için ayrı ses aç/kapat
+    document.querySelectorAll(".show-card").forEach(card => {
+      const video = card.querySelector(".show-video");
+      const btn = card.querySelector(".sound-btn");
+      btn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        btn.textContent = video.muted ? "Sesi Aç" : "Sesi Kapat";
+      });
+    });
+
+    // Galeri Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+
+    document.querySelectorAll(".gallery-card[data-full]").forEach(card => {
+      card.addEventListener("click", () => {
+        lightboxImg.src = card.getAttribute("data-full");
+        lightboxCaption.textContent = card.getAttribute("data-title");
+        lightbox.classList.add("open");
+      });
+    });
+
+    document.getElementById("closeLightbox").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    // VIP paket seçimi
+    const packageSelect = document.getElementById("packageSelect");
+    document.querySelectorAll("[data-package]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        packageSelect.value = btn.getAttribute("data-package");
+      });
+    });
+
+    // Rezervasyon formu geri bildirimi
+    const bookingForm = document.getElementById("bookingForm");
+    const formNote = document.getElementById("formNote");
+    bookingForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const pkg = packageSelect.value;
+      const count = document.getElementById("guestCount").value;
+      formNote.textContent = `Teşekkürler ${name}! ${count} için "${pkg}" rezervasyon talebiniz alındı. Ekibimiz kısa sürede dönüş yapacaktır.`;
+      bookingForm.reset();
+    });
+  </script>
+</body>
+</html>
