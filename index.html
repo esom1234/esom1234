@@ -13,7 +13,6 @@
       --panel-soft: rgba(255, 255, 255, .028);
       --gold: #d7ad69;
       --gold-light: #f1d6a2;
-      --neon-pink: #e63973;
       --text: #f8f1e8;
       --muted: #b9a9a9;
       --line: rgba(215, 173, 105, .22);
@@ -35,7 +34,6 @@
     a { color: inherit; text-decoration: none; }
     img, video { display: block; max-width: 100%; }
 
-    /* Navigasyon */
     .nav-wrap {
       position: sticky;
       top: 0;
@@ -83,7 +81,6 @@
       color: #1a1010 !important;
     }
 
-    /* Ortak Yardımcılar */
     .container {
       width: min(1180px, calc(100% - 40px));
       margin: auto;
@@ -132,7 +129,6 @@
       box-shadow: 0 10px 32px rgba(215, 173, 105, .18);
     }
 
-    /* Hero */
     .hero {
       min-height: 660px;
       display: grid;
@@ -192,7 +188,6 @@
     .photo-label small { display: block; color: var(--gold); letter-spacing: .22em; font-size: 9px; margin-bottom: 5px; }
     .photo-label strong { font: 21px Georgia, serif; font-weight: 400; }
 
-    /* Bölümler */
     section.block {
       border-top: 1px solid var(--line);
       padding: 92px 0;
@@ -205,7 +200,6 @@
       margin-bottom: 52px;
     }
 
-    /* Özellik Kartları */
     .feature-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -312,7 +306,6 @@
       color: #1a1010;
     }
 
-    /* Galeri Grid */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -352,7 +345,6 @@
       color: var(--text);
     }
 
-    /* Gece Programı */
     .schedule-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -384,7 +376,6 @@
       line-height: 1.75;
     }
 
-    /* VIP & Loca Paketleri */
     .vip-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -437,7 +428,6 @@
       color: var(--gold);
     }
 
-    /* Rezervasyon & İletişim */
     .booking-wrap {
       display: grid;
       grid-template-columns: .9fr 1.1fr;
@@ -503,7 +493,6 @@
       min-height: 20px;
     }
 
-    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -585,7 +574,6 @@
   </header>
 
   <main>
-    <!-- Hero Bölümü -->
     <div class="container">
       <div class="hero">
         <div>
@@ -625,7 +613,6 @@
       </div>
     </div>
 
-    <!-- Hakkımızda & Konsept -->
     <section class="block alt-bg" id="hakkimizda">
       <div class="container">
         <div class="section-head">
@@ -662,7 +649,7 @@
       </div>
     </section>
 
-    <!-- Ortadaki Özel Show Bölümü -->
+    <!-- Özel Show Bölümü -->
     <section class="block" id="ozel-show">
       <div class="container">
         <div class="section-head">
@@ -677,7 +664,7 @@
           <div class="show-card">
             <div class="show-video-box">
               <span class="show-badge">● ÖZEL SHOW #1</span>
-              <video class="show-video" src="video_1.mp4" autoplay muted loop playsinline></video>
+              <video class="show-video" src="esmer.mp4" autoplay muted loop playsinline></video>
             </div>
             <div class="show-footer">
               <div>
@@ -691,7 +678,7 @@
           <div class="show-card">
             <div class="show-video-box">
               <span class="show-badge">● ÖZEL SHOW #2</span>
-              <video class="show-video" src="video_2.mp4" autoplay muted loop playsinline></video>
+              <video class="show-video" src="sarisin.mp4" autoplay muted loop playsinline></video>
             </div>
             <div class="show-footer">
               <div>
@@ -705,7 +692,7 @@
           <div class="show-card">
             <div class="show-video-box">
               <span class="show-badge">● ÖZEL SHOW #3</span>
-              <video class="show-video" src="video_3.mp4" autoplay muted loop playsinline></video>
+              <video class="show-video" src="guzellik.mp4" autoplay muted loop playsinline></video>
             </div>
             <div class="show-footer">
               <div>
@@ -719,7 +706,6 @@
       </div>
     </section>
 
-    <!-- Galeri -->
     <section class="block alt-bg" id="galeri">
       <div class="container">
         <div class="section-head">
@@ -764,7 +750,6 @@
       </div>
     </section>
 
-    <!-- Gece Programı -->
     <section class="block" id="program">
       <div class="container">
         <div class="section-head">
@@ -797,7 +782,6 @@
       </div>
     </section>
 
-    <!-- VIP & Loca Seçenekleri -->
     <section class="block alt-bg" id="vip">
       <div class="container">
         <div class="section-head">
@@ -852,7 +836,6 @@
       </div>
     </section>
 
-    <!-- Rezervasyon -->
     <section class="block" id="rezervasyon">
       <div class="container">
         <div class="booking-wrap">
@@ -923,7 +906,6 @@
     </section>
   </main>
 
-  <!-- Görsel Büyütme (Lightbox) -->
   <div class="lightbox" id="lightbox">
     <button type="button" class="lightbox-close" id="closeLightbox">KAPAT ✕</button>
     <div class="lightbox-inner">
@@ -939,7 +921,6 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Her Özel Show videosu için ayrı ses aç/kapat
     document.querySelectorAll(".show-card").forEach(card => {
       const video = card.querySelector(".show-video");
       const btn = card.querySelector(".sound-btn");
@@ -949,7 +930,6 @@
       });
     });
 
-    // Galeri Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxCaption = document.getElementById("lightboxCaption");
@@ -969,7 +949,6 @@
       if (e.target === lightbox) lightbox.classList.remove("open");
     });
 
-    // VIP paket seçimi
     const packageSelect = document.getElementById("packageSelect");
     document.querySelectorAll("[data-package]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -977,7 +956,6 @@
       });
     });
 
-    // Rezervasyon formu geri bildirimi
     const bookingForm = document.getElementById("bookingForm");
     const formNote = document.getElementById("formNote");
     bookingForm.addEventListener("submit", (e) => {
